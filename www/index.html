@@ -35,7 +35,24 @@ button{border:0;border-radius:11px;padding:13px 15px;background:linear-gradient(
 </main>
 <script>
 function cleanPhone(v){return v.replace(/[^0-9]/g,'')}
-function openChat(){const p=cleanPhone(document.getElementById('phone').value);const m=document.getElementById('message').value.trim();if(!p){alert('Masukkan nomor dengan kode negara.');return;}if(p.length<8){alert('Periksa kembali nomor telepon.');return;}location.href='https://wa.me/'+p+(m?'?text='+encodeURIComponent(m):'');}
+function openChat(){
+  const p = cleanPhone(document.getElementById('phone').value);
+  const m = document.getElementById('message').value;
+
+  if(!p){
+    alert('Masukkan nomor WhatsApp terlebih dahulu');
+    return;
+  }
+
+  const fallback = 'https://wa.me/' + p + '?text=' + encodeURIComponent(m);
+
+  const url = 'intent://send?phone=' + p +
+    '&text=' + encodeURIComponent(m) +
+    '#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=' +
+    encodeURIComponent(fallback) + ';end';
+
+  window.location.href = url;
+}
 function openWhatsApp(){location.href='https://www.whatsapp.com/';}
 async function copyText(){const t=document.getElementById('message').value;if(!t){alert('Tulis pesan terlebih dahulu.');return;}try{await navigator.clipboard.writeText(t);alert('Teks disalin.');}catch(e){alert('Fitur salin tidak tersedia pada perangkat ini.');}}
 async function shareText(){const t=document.getElementById('message').value;if(!t){alert('Tulis pesan terlebih dahulu.');return;}if(navigator.share){try{await navigator.share({text:t});}catch(e){}}else{copyText();}}
