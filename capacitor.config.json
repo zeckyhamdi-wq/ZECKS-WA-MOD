@@ -1,0 +1,9 @@
+
+{
+  "appId": "com.zecks.wamod",
+  "appName": "ZECKS WA MOD",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
